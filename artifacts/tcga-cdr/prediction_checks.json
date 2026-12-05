@@ -1,0 +1,14 @@
+{
+  "Logistic-Hazard": {
+    "patients_checked": 7160,
+    "finite_bounded_nonincreasing": true
+  },
+  "Penalized Cox": {
+    "patients_checked": 7160,
+    "finite_bounded_nonincreasing": true
+  },
+  "Random Survival Forest": {
+    "patients_checked": 7160,
+    "finite_bounded_nonincreasing": true
+  }
+}

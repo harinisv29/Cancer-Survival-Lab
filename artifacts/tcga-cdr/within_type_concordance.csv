@@ -1,0 +1,64 @@
+cancer_type,model,day,n_train,n_test,test_deaths_all_followup,test_deaths_before_day_365,test_observed_past_day_365,training_censoring_survival_365,uno_concordance_within_type,status
+ACC,Logistic-Hazard,365,55,19,7,0,19,1.0,,fewer than 10 deaths before day 365 or 10 observations past day 365
+ACC,Penalized Cox,365,55,19,7,0,19,1.0,,fewer than 10 deaths before day 365 or 10 observations past day 365
+ACC,Random Survival Forest,365,55,19,7,0,19,1.0,,fewer than 10 deaths before day 365 or 10 observations past day 365
+BLCA,Logistic-Hazard,365,245,81,35,12,63,0.8966256352331614,0.6057726063044311,ok
+BLCA,Penalized Cox,365,245,81,35,12,63,0.8966256352331614,0.6057726063044311,ok
+BLCA,Random Survival Forest,365,245,81,35,12,63,0.8966256352331614,0.5945810486061361,ok
+CESC,Logistic-Hazard,365,185,61,14,3,48,0.8195280351122731,,fewer than 10 deaths before day 365 or 10 observations past day 365
+CESC,Penalized Cox,365,185,61,14,3,48,0.8195280351122731,,fewer than 10 deaths before day 365 or 10 observations past day 365
+CESC,Random Survival Forest,365,185,61,14,3,48,0.8195280351122731,,fewer than 10 deaths before day 365 or 10 observations past day 365
+COAD,Logistic-Hazard,365,275,91,20,13,62,0.8704523361432204,0.6912742059673127,ok
+COAD,Penalized Cox,365,275,91,20,13,62,0.8704523361432204,0.6912742059673127,ok
+COAD,Random Survival Forest,365,275,91,20,13,62,0.8704523361432204,0.6228388944818826,ok
+ESCA,Logistic-Hazard,365,110,37,15,7,25,0.8308088823272091,,fewer than 10 deaths before day 365 or 10 observations past day 365
+ESCA,Penalized Cox,365,110,37,15,7,25,0.8308088823272091,,fewer than 10 deaths before day 365 or 10 observations past day 365
+ESCA,Random Survival Forest,365,110,37,15,7,25,0.8308088823272091,,fewer than 10 deaths before day 365 or 10 observations past day 365
+GBM,Logistic-Hazard,365,357,119,98,51,58,0.8542904526214513,0.7039292726725483,ok
+GBM,Penalized Cox,365,357,119,98,51,58,0.8542904526214513,0.7039292726725483,ok
+GBM,Random Survival Forest,365,357,119,98,51,58,0.8542904526214513,0.6907082276728339,ok
+HNSC,Logistic-Hazard,365,315,106,45,18,82,0.9156561804330403,0.5242559075223693,ok
+HNSC,Penalized Cox,365,315,106,45,18,82,0.9156561804330403,0.5242559075223693,ok
+HNSC,Random Survival Forest,365,315,106,45,18,82,0.9156561804330403,0.5500582640772874,ok
+KIRC,Logistic-Hazard,365,322,107,35,7,95,0.8949701034266236,,fewer than 10 deaths before day 365 or 10 observations past day 365
+KIRC,Penalized Cox,365,322,107,35,7,95,0.8949701034266236,,fewer than 10 deaths before day 365 or 10 observations past day 365
+KIRC,Random Survival Forest,365,322,107,35,7,95,0.8949701034266236,,fewer than 10 deaths before day 365 or 10 observations past day 365
+KIRP,Logistic-Hazard,365,174,58,9,3,46,0.8425476041534079,,fewer than 10 deaths before day 365 or 10 observations past day 365
+KIRP,Penalized Cox,365,174,58,9,3,46,0.8425476041534079,,fewer than 10 deaths before day 365 or 10 observations past day 365
+KIRP,Random Survival Forest,365,174,58,9,3,46,0.8425476041534079,,fewer than 10 deaths before day 365 or 10 observations past day 365
+LAML,Logistic-Hazard,365,112,37,24,17,17,0.8700374349312683,0.6835516656230388,ok
+LAML,Penalized Cox,365,112,37,24,17,17,0.8700374349312683,0.6877382675580873,ok
+LAML,Random Survival Forest,365,112,37,24,17,17,0.8700374349312683,0.7588120266377181,ok
+LIHC,Logistic-Hazard,365,225,75,26,12,48,0.8585974798484798,0.5839696065588303,ok
+LIHC,Penalized Cox,365,225,75,26,12,48,0.8585974798484798,0.5839696065588303,ok
+LIHC,Random Survival Forest,365,225,75,26,12,48,0.8585974798484798,0.6127030567763518,ok
+LUAD,Logistic-Hazard,365,307,103,37,10,88,0.8786066193708325,0.519293298006753,ok
+LUAD,Penalized Cox,365,307,103,37,10,88,0.8786066193708325,0.519293298006753,ok
+LUAD,Random Survival Forest,365,307,103,37,10,88,0.8786066193708325,0.5324537235518704,ok
+LUSC,Logistic-Hazard,365,298,100,43,15,69,0.8618107896254504,0.4792639965315499,ok
+LUSC,Penalized Cox,365,298,100,43,15,69,0.8618107896254504,0.4792639965315499,ok
+LUSC,Random Survival Forest,365,298,100,43,15,69,0.8618107896254504,0.459716644056742,ok
+MESO,Logistic-Hazard,365,50,18,15,5,13,0.9479166666666666,,fewer than 10 deaths before day 365 or 10 observations past day 365
+MESO,Penalized Cox,365,50,18,15,5,13,0.9479166666666666,,fewer than 10 deaths before day 365 or 10 observations past day 365
+MESO,Random Survival Forest,365,50,18,15,5,13,0.9479166666666666,,fewer than 10 deaths before day 365 or 10 observations past day 365
+OV,Logistic-Hazard,365,324,107,64,7,87,0.8770337173228773,,fewer than 10 deaths before day 365 or 10 observations past day 365
+OV,Penalized Cox,365,324,107,64,7,87,0.8770337173228773,,fewer than 10 deaths before day 365 or 10 observations past day 365
+OV,Random Survival Forest,365,324,107,64,7,87,0.8770337173228773,,fewer than 10 deaths before day 365 or 10 observations past day 365
+PAAD,Logistic-Hazard,365,111,37,20,2,32,0.8180685936990089,,fewer than 10 deaths before day 365 or 10 observations past day 365
+PAAD,Penalized Cox,365,111,37,20,2,32,0.8180685936990089,,fewer than 10 deaths before day 365 or 10 observations past day 365
+PAAD,Random Survival Forest,365,111,37,20,2,32,0.8180685936990089,,fewer than 10 deaths before day 365 or 10 observations past day 365
+SARC,Logistic-Hazard,365,157,52,20,3,44,0.9588780404248031,,fewer than 10 deaths before day 365 or 10 observations past day 365
+SARC,Penalized Cox,365,157,52,20,3,44,0.9588780404248031,,fewer than 10 deaths before day 365 or 10 observations past day 365
+SARC,Random Survival Forest,365,157,52,20,3,44,0.9588780404248031,,fewer than 10 deaths before day 365 or 10 observations past day 365
+STAD,Logistic-Hazard,365,262,88,34,16,61,0.7980726491381586,0.537877511472321,ok
+STAD,Penalized Cox,365,262,88,34,16,61,0.7980726491381586,0.537877511472321,ok
+STAD,Random Survival Forest,365,262,88,34,16,61,0.7980726491381586,0.5684509420086249,ok
+UCEC,Logistic-Hazard,365,328,109,18,6,90,0.8769630889435678,,fewer than 10 deaths before day 365 or 10 observations past day 365
+UCEC,Penalized Cox,365,328,109,18,6,90,0.8769630889435678,,fewer than 10 deaths before day 365 or 10 observations past day 365
+UCEC,Random Survival Forest,365,328,109,18,6,90,0.8769630889435678,,fewer than 10 deaths before day 365 or 10 observations past day 365
+UCS,Logistic-Hazard,365,35,11,7,2,9,0.9091836734693878,,fewer than 10 deaths before day 365 or 10 observations past day 365
+UCS,Penalized Cox,365,35,11,7,2,9,0.9091836734693878,,fewer than 10 deaths before day 365 or 10 observations past day 365
+UCS,Random Survival Forest,365,35,11,7,2,9,0.9091836734693878,,fewer than 10 deaths before day 365 or 10 observations past day 365
+UVM,Logistic-Hazard,365,49,16,5,1,14,0.8547077922077922,,fewer than 10 deaths before day 365 or 10 observations past day 365
+UVM,Penalized Cox,365,49,16,5,1,14,0.8547077922077922,,fewer than 10 deaths before day 365 or 10 observations past day 365
+UVM,Random Survival Forest,365,49,16,5,1,14,0.8547077922077922,,fewer than 10 deaths before day 365 or 10 observations past day 365

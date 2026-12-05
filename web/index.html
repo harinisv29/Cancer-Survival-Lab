@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f0">
+  <title>Cancer Survival Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#prediction">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Cancer Survival Lab</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#prediction" data-screen="prediction" aria-current="page">Prediction</a>
+        <a href="#evaluation" data-screen="evaluation">Model Evaluation</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="prediction" aria-labelledby="prediction-title">
+      <div class="intro">
+        <h1 id="prediction-title">Survival after diagnosis</h1>
+        <p>Estimate 6-, 12-, and 18-month overall survival using the TCGA-CDR cohort.</p>
+      </div>
+      <div class="prediction-layout">
+        <section class="panel input-panel" aria-labelledby="inputs-title">
+          <div class="panel-heading">
+            <h2 id="inputs-title">Diagnosis inputs</h2>
+            <button class="text-button" type="button" id="load-example" disabled>Load example</button>
+          </div>
+          <form id="prediction-form" novalidate>
+            <div class="field">
+              <label for="age">Age at diagnosis</label>
+              <div class="age-field">
+                <input id="age" name="age" type="number" inputmode="decimal" min="0" max="120" step="any"
+                  required placeholder="Enter age" aria-describedby="age-error">
+                <span aria-hidden="true">years</span>
+              </div>
+              <p id="age-error" class="field-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="cancer-type">Cancer type</label>
+              <select id="cancer-type" name="cancer-type" required aria-describedby="cancer_type-error" disabled>
+                <option value="">Loading cancer types…</option>
+              </select>
+              <p id="cancer_type-error" class="field-error" hidden></p>
+            </div>
+            <button class="primary-button" type="submit" id="predict-button" disabled>Estimate survival</button>
+            <p id="form-status" class="form-status" role="status" hidden></p>
+          </form>
+          <p class="research-note">Research estimate based on two inputs. Intended for research use only.</p>
+        </section>
+        <section class="panel result-panel" aria-labelledby="results-title" id="results" aria-busy="false">
+          <div class="panel-heading">
+            <h2 id="results-title">Survival estimates</h2>
+            <span class="model-name">Logistic-Hazard</span>
+          </div>
+          <p id="result-case" class="result-case" hidden></p>
+          <dl class="estimates">
+            <div><dt>6 months</dt><dd id="estimate-183">—</dd><span>183 days</span></div>
+            <div><dt>12 months</dt><dd id="estimate-365">—</dd><span>365 days</span></div>
+            <div><dt>18 months</dt><dd id="estimate-548">—</dd><span>548 days</span></div>
+          </dl>
+          <div class="curve-heading"><h3>Survival curve</h3><span>Time since diagnosis</span></div>
+          <div class="curve-frame">
+            <canvas id="survival-curve" aria-label="Survival probability by months since diagnosis" role="img"></canvas>
+            <p id="curve-empty">Enter diagnosis inputs to view the predicted survival curve.</p>
+          </div>
+          <p class="chart-note">Estimates are shown at the model’s saved time boundaries.</p>
+        </section>
+        <p id="prediction-announcement" class="visually-hidden" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="evaluation" aria-labelledby="evaluation-title" hidden>
+      <div class="intro">
+        <h1 id="evaluation-title">Model evaluation</h1>
+        <p><span id="test-count">1,432</span> held-out TCGA-CDR patients · Patient-level internal validation</p>
+      </div>
+      <section class="panel evaluation-panel" aria-labelledby="comparison-title">
+        <div class="panel-heading">
+          <h2 id="comparison-title">Held-out model comparison</h2>
+          <a class="text-button" href="/reports/metrics.csv" download>Download CSV</a>
+        </div>
+        <p class="section-copy">Logistic-Hazard had the lowest observed Brier scores and grouped 12-month calibration error. Random Survival Forest had the highest observed 12-month concordance.</p>
+        <div id="comparison-table" class="table-scroll" tabindex="0" role="region" aria-label="Held-out model comparison">
+          <p role="status">Loading model comparison…</p>
+        </div>
+        <p class="chart-note">Lower Brier and calibration error are better. Higher Uno concordance is better.</p>
+      </section>
+      <section class="panel evaluation-panel calibration-panel" aria-labelledby="calibration-title">
+        <div class="panel-heading">
+          <h2 id="calibration-title">12-month calibration</h2>
+          <button class="outline-button" type="button" id="expand-calibration">Expand plot</button>
+        </div>
+        <p class="section-copy">Predicted survival compared with Kaplan–Meier survival at 365 days. Bars show pointwise 95% confidence intervals.</p>
+        <img class="calibration-image" src="/reports/calibration_365.png" loading="lazy" alt="Three calibration plots showing prediction groups, Kaplan–Meier confidence intervals and the line of perfect calibration">
+      </section>
+      <section class="panel evaluation-panel" aria-labelledby="bootstrap-title">
+        <div class="panel-heading">
+          <h2 id="bootstrap-title">Paired bootstrap</h2>
+          <a class="text-button" href="/reports/bootstrap_differences.csv" download>Download CSV</a>
+        </div>
+        <p class="section-copy">Across 2,000 valid test-set resamples, Brier differences favored Logistic-Hazard over Cox at 183 days and over the forest at 548 days. The other Brier differences and both concordance differences remain uncertain because their 95% intervals include zero.</p>
+        <div id="bootstrap-table" class="table-scroll" tabindex="0" role="region" aria-label="Paired bootstrap differences"></div>
+        <p class="chart-note">Differences are Logistic-Hazard minus baseline. Intervals reflect test-sample uncertainty with fitted models held fixed.</p>
+      </section>
+      <section class="panel evaluation-panel" aria-labelledby="within-title">
+        <div class="panel-heading">
+          <h2 id="within-title">Within-cancer concordance</h2>
+          <a class="text-button" href="/reports/within_type_concordance.csv" download>Download CSV</a>
+        </div>
+        <p class="section-copy">Nine cancer types had enough deaths and follow-up to estimate 365-day Uno concordance within type. Age is the only input that varies within each type.</p>
+        <div id="within-table" class="table-scroll" tabindex="0" role="region" aria-label="Within-cancer concordance"></div>
+      </section>
+    </section>
+  </main>
+  <dialog id="calibration-dialog" aria-labelledby="expanded-title">
+    <div class="panel-heading">
+      <h2 id="expanded-title">12-month calibration</h2>
+      <form method="dialog"><button class="outline-button" autofocus>Close</button></form>
+    </div>
+    <div class="expanded-image">
+      <img src="/reports/calibration_365.png" loading="lazy" alt="Expanded TCGA-CDR calibration plots for Logistic-Hazard, penalized Cox, and Random Survival Forest">
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,16 @@
+model,metric,day,status,value
+Logistic-Hazard,IPCW Brier,183,ok,0.06131718423653653
+Logistic-Hazard,IPCW Brier,365,ok,0.1191178967523963
+Logistic-Hazard,IPCW Brier,548,ok,0.15669844869597888
+Logistic-Hazard,Uno concordance,365,ok,0.6953514475743592
+Logistic-Hazard,Grouped absolute calibration error,365,ok,0.015846497443888087
+Penalized Cox,IPCW Brier,183,ok,0.062181705288146816
+Penalized Cox,IPCW Brier,365,ok,0.12031558016735157
+Penalized Cox,IPCW Brier,548,ok,0.15818755841948
+Penalized Cox,Uno concordance,365,ok,0.6855817575826663
+Penalized Cox,Grouped absolute calibration error,365,ok,0.019537919508030636
+Random Survival Forest,IPCW Brier,183,ok,0.06165998657238506
+Random Survival Forest,IPCW Brier,365,ok,0.12008395906879045
+Random Survival Forest,IPCW Brier,548,ok,0.16057515214116536
+Random Survival Forest,Uno concordance,365,ok,0.6988066868621023
+Random Survival Forest,Grouped absolute calibration error,365,ok,0.03354497718335362

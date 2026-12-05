@@ -1,0 +1,15 @@
+{
+  "Logistic-Hazard": {
+    "epoch": 49,
+    "lr": 0.003,
+    "weight_decay": 0.1
+  },
+  "Penalized Cox": {
+    "alpha": 1.0
+  },
+  "Random Survival Forest": {
+    "max_depth": 8,
+    "min_samples_leaf": 25,
+    "n_estimators": 100
+  }
+}

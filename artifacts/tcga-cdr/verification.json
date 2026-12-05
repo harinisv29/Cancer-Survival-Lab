@@ -1,0 +1,155 @@
+{
+  "dataset": "TCGA-CDR",
+  "test_patients": 1432,
+  "split_seed": 2026,
+  "workbook_sha256": "ea594c0fbb6731477c7ac511fab449ca9c38b0d42d269591ed9f5c4090e75a5a",
+  "test_row_positions_sha256": "c78dd72bf849959ae58bd7500cd1b5a0ef032a57a0dfd787cfad2ada43e2cd83",
+  "neural_inference_device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "model_settings": {
+    "Logistic-Hazard": {
+      "epoch": 49,
+      "lr": 0.003,
+      "weight_decay": 0.1
+    },
+    "Penalized Cox": {
+      "alpha": 1.0
+    },
+    "Random Survival Forest": {
+      "max_depth": 8,
+      "min_samples_leaf": 25,
+      "n_estimators": 100
+    }
+  },
+  "metric_differences": [
+    {
+      "model": "Logistic-Hazard",
+      "metric": "Uno concordance",
+      "day": 365,
+      "saved": 0.6953514475743592,
+      "recomputed": 0.6953514475743592,
+      "difference_recomputed_minus_saved": 0.0
+    },
+    {
+      "model": "Logistic-Hazard",
+      "metric": "Grouped absolute calibration error",
+      "day": 365,
+      "saved": 0.015846497443888,
+      "recomputed": 0.015846497443888087,
+      "difference_recomputed_minus_saved": 8.673617379884035e-17
+    },
+    {
+      "model": "Logistic-Hazard",
+      "metric": "IPCW Brier",
+      "day": 183,
+      "saved": 0.0613171842365365,
+      "recomputed": 0.06131718423653653,
+      "difference_recomputed_minus_saved": 2.7755575615628914e-17
+    },
+    {
+      "model": "Logistic-Hazard",
+      "metric": "IPCW Brier",
+      "day": 365,
+      "saved": 0.1191178967523963,
+      "recomputed": 0.1191178967523963,
+      "difference_recomputed_minus_saved": 0.0
+    },
+    {
+      "model": "Logistic-Hazard",
+      "metric": "IPCW Brier",
+      "day": 548,
+      "saved": 0.1566984486959788,
+      "recomputed": 0.15669844869597888,
+      "difference_recomputed_minus_saved": 8.326672684688674e-17
+    },
+    {
+      "model": "Penalized Cox",
+      "metric": "Uno concordance",
+      "day": 365,
+      "saved": 0.6855817575826663,
+      "recomputed": 0.6855817575826663,
+      "difference_recomputed_minus_saved": 0.0
+    },
+    {
+      "model": "Penalized Cox",
+      "metric": "Grouped absolute calibration error",
+      "day": 365,
+      "saved": 0.0195379195080306,
+      "recomputed": 0.019537919508030636,
+      "difference_recomputed_minus_saved": 3.469446951953614e-17
+    },
+    {
+      "model": "Penalized Cox",
+      "metric": "IPCW Brier",
+      "day": 183,
+      "saved": 0.0621817052881468,
+      "recomputed": 0.062181705288146816,
+      "difference_recomputed_minus_saved": 1.3877787807814457e-17
+    },
+    {
+      "model": "Penalized Cox",
+      "metric": "IPCW Brier",
+      "day": 365,
+      "saved": 0.1203155801673515,
+      "recomputed": 0.12031558016735157,
+      "difference_recomputed_minus_saved": 6.938893903907228e-17
+    },
+    {
+      "model": "Penalized Cox",
+      "metric": "IPCW Brier",
+      "day": 548,
+      "saved": 0.15818755841948,
+      "recomputed": 0.15818755841948,
+      "difference_recomputed_minus_saved": 0.0
+    },
+    {
+      "model": "Random Survival Forest",
+      "metric": "Uno concordance",
+      "day": 365,
+      "saved": 0.6988066868621023,
+      "recomputed": 0.6988066868621023,
+      "difference_recomputed_minus_saved": 0.0
+    },
+    {
+      "model": "Random Survival Forest",
+      "metric": "Grouped absolute calibration error",
+      "day": 365,
+      "saved": 0.0335449771833536,
+      "recomputed": 0.03354497718335362,
+      "difference_recomputed_minus_saved": 2.0816681711721685e-17
+    },
+    {
+      "model": "Random Survival Forest",
+      "metric": "IPCW Brier",
+      "day": 183,
+      "saved": 0.061659986572385,
+      "recomputed": 0.06165998657238506,
+      "difference_recomputed_minus_saved": 6.245004513516506e-17
+    },
+    {
+      "model": "Random Survival Forest",
+      "metric": "IPCW Brier",
+      "day": 365,
+      "saved": 0.1200839590687904,
+      "recomputed": 0.12008395906879045,
+      "difference_recomputed_minus_saved": 5.551115123125783e-17
+    },
+    {
+      "model": "Random Survival Forest",
+      "metric": "IPCW Brier",
+      "day": 548,
+      "saved": 0.1605751521411653,
+      "recomputed": 0.16057515214116536,
+      "difference_recomputed_minus_saved": 5.551115123125783e-17
+    }
+  ],
+  "checks_passed": [
+    "eligibility",
+    "split counts and test positions",
+    "cancer-specific follow-up",
+    "fitted preprocessing",
+    "model settings and validation scores",
+    "bounded nonincreasing predictions",
+    "saved metrics and calibration groups"
+  ]
+}

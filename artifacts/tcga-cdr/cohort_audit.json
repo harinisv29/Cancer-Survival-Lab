@@ -1,0 +1,367 @@
+{
+  "dataset": "TCGA-CDR",
+  "source": "https://api.gdc.cancer.gov/data/1b5f413e-a8d1-4d10-92eb-7c4ae739ed81?download=true",
+  "workbook_sha256": "ea594c0fbb6731477c7ac511fab449ca9c38b0d42d269591ed9f5c4090e75a5a",
+  "gdc_manifest_md5": "a4591b2dcee39591f59e5e25a6ce75fa",
+  "records_loaded": 11160,
+  "source_cancer_types": 33,
+  "patient_id_audit": {
+    "missing": 0,
+    "malformed_nonmissing": 0,
+    "duplicate_rows_beyond_first": 0,
+    "unique_nonmissing": 11160
+  },
+  "source_outcome_audit": {
+    "missing_os": 9,
+    "missing_os_time": 66,
+    "missing_either": 66,
+    "invalid_nonmissing_pair": 0
+  },
+  "endpoint": {
+    "origin": "initial diagnosis",
+    "unit": "days",
+    "dictionary": {
+      "OS": "OS: overall survival event, 1 for death from any cause, 0 for alive.",
+      "OS.time": "OS.time: overall survival time in days, last_contact_days_to or death_days_to, whichever is larger."
+    },
+    "censoring": "alive at last known contact",
+    "methods": "https://doi.org/10.1016/j.cell.2018.02.052"
+  },
+  "eligibility": {
+    "table_3_recommended": [
+      "ACC",
+      "BLCA",
+      "CESC",
+      "CHOL",
+      "COAD",
+      "ESCA",
+      "GBM",
+      "HNSC",
+      "KIRC",
+      "KIRP",
+      "LAML",
+      "LIHC",
+      "LUAD",
+      "LUSC",
+      "MESO",
+      "OV",
+      "PAAD",
+      "SARC",
+      "SKCM",
+      "STAD",
+      "UCEC",
+      "UCS",
+      "UVM"
+    ],
+    "table_3_caution": [
+      "BRCA",
+      "KICH",
+      "LGG",
+      "PRAD",
+      "READ",
+      "THCA"
+    ],
+    "table_3_not_recommended": [
+      "DLBC",
+      "PCPG",
+      "TGCT",
+      "THYM"
+    ],
+    "additional_type_exclusions": {
+      "CHOL": "Table 3 explicitly warns that the sample is too small for OS.",
+      "SKCM": "Many samples represent later metastases, compromising diagnosis-time cohort alignment."
+    },
+    "excluded_cancer_type": 3902,
+    "excluded_redaction_after_type_filter": 52,
+    "excluded_invalid_outcome_after_type_and_redaction_filters": 46,
+    "total_redacted_source_rows": 57,
+    "included": 7160,
+    "included_cancer_types": [
+      "ACC",
+      "BLCA",
+      "CESC",
+      "COAD",
+      "ESCA",
+      "GBM",
+      "HNSC",
+      "KIRC",
+      "KIRP",
+      "LAML",
+      "LIHC",
+      "LUAD",
+      "LUSC",
+      "MESO",
+      "OV",
+      "PAAD",
+      "SARC",
+      "STAD",
+      "UCEC",
+      "UCS",
+      "UVM"
+    ],
+    "day_zero_deaths": 19,
+    "day_zero_censored": 64
+  },
+  "prediction_time": "initial diagnosis",
+  "features": [
+    "age_at_initial_pathologic_diagnosis",
+    "type"
+  ],
+  "excluded_input_columns": [
+    "Unnamed: 0",
+    "bcr_patient_barcode",
+    "gender",
+    "race",
+    "ajcc_pathologic_tumor_stage",
+    "clinical_stage",
+    "histological_type",
+    "histological_grade",
+    "initial_pathologic_dx_year",
+    "menopause_status",
+    "birth_days_to",
+    "vital_status",
+    "tumor_status",
+    "last_contact_days_to",
+    "death_days_to",
+    "cause_of_death",
+    "new_tumor_event_type",
+    "new_tumor_event_site",
+    "new_tumor_event_site_other",
+    "new_tumor_event_dx_days_to",
+    "treatment_outcome_first_course",
+    "margin_status",
+    "residual_tumor",
+    "OS",
+    "OS.time",
+    "DSS",
+    "DSS.time",
+    "DFI",
+    "DFI.time",
+    "PFI",
+    "PFI.time",
+    "Redaction"
+  ],
+  "test_row_positions_sha256": "c78dd72bf849959ae58bd7500cd1b5a0ef032a57a0dfd787cfad2ada43e2cd83",
+  "split_seed": 2026,
+  "split_stratification": [
+    "type",
+    "OS"
+  ],
+  "feature_missing_counts": {
+    "age_at_initial_pathologic_diagnosis": 23,
+    "type": 0
+  },
+  "splits": {
+    "all": {
+      "n": 7160,
+      "deaths": 2958,
+      "right_censored": 4202,
+      "min_followup_days": 0.0,
+      "max_followup_days": 7248.0,
+      "followup": [
+        {
+          "day": 183,
+          "deaths_by_day": 567,
+          "censored_before_day": 492,
+          "censored_on_day": 4,
+          "deaths_on_day": 5,
+          "under_observation_at_day": 6106,
+          "observed_past_day": 6097,
+          "censoring_survival_train": 0.9252081045638901
+        },
+        {
+          "day": 365,
+          "deaths_by_day": 1117,
+          "censored_before_day": 810,
+          "censored_on_day": 11,
+          "deaths_on_day": 11,
+          "under_observation_at_day": 5244,
+          "observed_past_day": 5222,
+          "censoring_survival_train": 0.8731346976813463
+        },
+        {
+          "day": 548,
+          "deaths_by_day": 1619,
+          "censored_before_day": 1476,
+          "censored_on_day": 4,
+          "deaths_on_day": 2,
+          "under_observation_at_day": 4067,
+          "observed_past_day": 4061,
+          "censoring_survival_train": 0.7593874734953107
+        }
+      ]
+    },
+    "train": {
+      "n": 4296,
+      "deaths": 1774,
+      "right_censored": 2522,
+      "min_followup_days": 0.0,
+      "max_followup_days": 7248.0,
+      "followup": [
+        {
+          "day": 183,
+          "deaths_by_day": 360,
+          "censored_before_day": 310,
+          "censored_on_day": 2,
+          "deaths_on_day": 3,
+          "under_observation_at_day": 3629,
+          "observed_past_day": 3624,
+          "censoring_survival_train": 0.9252081045638901
+        },
+        {
+          "day": 365,
+          "deaths_by_day": 689,
+          "censored_before_day": 500,
+          "censored_on_day": 6,
+          "deaths_on_day": 4,
+          "under_observation_at_day": 3111,
+          "observed_past_day": 3101,
+          "censoring_survival_train": 0.8731346976813463
+        },
+        {
+          "day": 548,
+          "deaths_by_day": 971,
+          "censored_before_day": 890,
+          "censored_on_day": 1,
+          "deaths_on_day": 1,
+          "under_observation_at_day": 2436,
+          "observed_past_day": 2434,
+          "censoring_survival_train": 0.7593874734953107
+        }
+      ]
+    },
+    "validation": {
+      "n": 1432,
+      "deaths": 593,
+      "right_censored": 839,
+      "min_followup_days": 0.0,
+      "max_followup_days": 5481.0,
+      "followup": [
+        {
+          "day": 183,
+          "deaths_by_day": 112,
+          "censored_before_day": 100,
+          "censored_on_day": 0,
+          "deaths_on_day": 0,
+          "under_observation_at_day": 1220,
+          "observed_past_day": 1220,
+          "censoring_survival_train": 0.9252081045638901
+        },
+        {
+          "day": 365,
+          "deaths_by_day": 216,
+          "censored_before_day": 162,
+          "censored_on_day": 3,
+          "deaths_on_day": 5,
+          "under_observation_at_day": 1059,
+          "observed_past_day": 1051,
+          "censoring_survival_train": 0.8731346976813463
+        },
+        {
+          "day": 548,
+          "deaths_by_day": 336,
+          "censored_before_day": 312,
+          "censored_on_day": 2,
+          "deaths_on_day": 0,
+          "under_observation_at_day": 784,
+          "observed_past_day": 782,
+          "censoring_survival_train": 0.7593874734953107
+        }
+      ]
+    },
+    "test": {
+      "n": 1432,
+      "deaths": 591,
+      "right_censored": 841,
+      "min_followup_days": 0.0,
+      "max_followup_days": 7062.0,
+      "followup": [
+        {
+          "day": 183,
+          "deaths_by_day": 95,
+          "censored_before_day": 82,
+          "censored_on_day": 2,
+          "deaths_on_day": 2,
+          "under_observation_at_day": 1257,
+          "observed_past_day": 1253,
+          "censoring_survival_train": 0.9252081045638901
+        },
+        {
+          "day": 365,
+          "deaths_by_day": 212,
+          "censored_before_day": 148,
+          "censored_on_day": 2,
+          "deaths_on_day": 2,
+          "under_observation_at_day": 1074,
+          "observed_past_day": 1070,
+          "censoring_survival_train": 0.8731346976813463
+        },
+        {
+          "day": 548,
+          "deaths_by_day": 312,
+          "censored_before_day": 274,
+          "censored_on_day": 1,
+          "deaths_on_day": 1,
+          "under_observation_at_day": 847,
+          "observed_past_day": 845,
+          "censoring_survival_train": 0.7593874734953107
+        }
+      ]
+    }
+  },
+  "boundaries_days": [
+    183.0,
+    365.0,
+    548.0,
+    730.0,
+    912.0,
+    1094.0,
+    1276.0,
+    1458.0,
+    1640.0,
+    1822.0,
+    2004.0,
+    2186.0,
+    2368.0,
+    2550.0,
+    2732.0,
+    2914.0,
+    3096.0,
+    3278.0,
+    3460.0,
+    3642.0,
+    3824.0,
+    4006.0,
+    4188.0,
+    4370.0,
+    4552.0,
+    4734.0,
+    4916.0,
+    5098.0,
+    5280.0,
+    5462.0,
+    5644.0,
+    5826.0,
+    6008.0,
+    6190.0,
+    6372.0,
+    6554.0,
+    6736.0,
+    6918.0,
+    7100.0,
+    7248.0
+  ],
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "python": "3.10.19",
+  "versions": {
+    "torch": "2.5.1+cu121",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.7.2",
+    "scikit-survival": "0.25.0",
+    "joblib": "1.5.3",
+    "matplotlib": "3.10.8",
+    "openpyxl": "3.1.5"
+  }
+}
